@@ -48,9 +48,19 @@ function C.containsScreen(edges,component,assembly,body,x,y,project)
     localRay=M.v(localRay.x/scale.x,localRay.y/scale.y,localRay.z/scale.z)
     local s=component.modelScale
     local origin=M.add(body.position,offset)
+    -- Isometric projection is affine. Project the model basis once so picking
+    -- a detailed mesh does not perform game projection calls for every edge.
+    local ox,oy=project(origin)
+    local function axis(x,y,z)
+        local px,py=project(M.add(origin,M.rotate(q,M.v(x,y,z))))
+        return px-ox,py-oy
+    end
+    local xx,xy=axis(scale.x*s,0,0)
+    local yx,yy=axis(0,scale.y*s,0)
+    local zx,zy=axis(0,0,scale.z*s)
     local function point(at)
-        return project(M.add(origin,M.rotate(q,M.v(edges[at]*scale.x*s,
-            edges[at+1]*scale.y*s,edges[at+2]*scale.z*s))))
+        local a,b,c=edges[at],edges[at+1],edges[at+2]
+        return ox+a*xx+b*yx+c*zx,oy+a*xy+b*yy+c*zy
     end
     local crossings=0
     for at=1,#edges,12 do

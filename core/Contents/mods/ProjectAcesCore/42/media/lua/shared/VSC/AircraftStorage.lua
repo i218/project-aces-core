@@ -6,6 +6,12 @@ local V=VSC.ModelVisibility
 local hidden={all=true}
 local applied=setmetatable({},{__mode='k'})
 local spawnProfile
+local storageKey='VSCAircraftStorage'
+
+local function storagePart(vehicle,profiles)
+    local profile=profiles.transport or profiles.hangar
+    return profile and profile.cover and vehicle:getPartById(profile.cover)
+end
 
 function S.register(script,profiles)
     S.profiles[script]=profiles
@@ -13,8 +19,13 @@ end
 
 function S.mode(vehicle)
     -- The engine also runs fuel checks on unloaded VirtualVehicle objects.
-    if not vehicle or not vehicle.getModData or not S.profiles[vehicle:getScriptName()] then return end
-    return vehicle:getModData().VSCAircraftStorage
+    if not vehicle or not vehicle.getModData then return end
+    local profiles=S.profiles[vehicle:getScriptName()]
+    if not profiles then return end
+    local part=storagePart(vehicle,profiles)
+    local synchronized=part and part:getModData()[storageKey]
+    if synchronized~=nil then return synchronized or nil end
+    return vehicle:getModData()[storageKey]
 end
 
 -- Shared with third-party carriers that draw a stored aircraft from a manifest.
@@ -98,9 +109,16 @@ function S.initialize(vehicle,mode)
     local profiles=S.profiles[vehicle:getScriptName()]
     if not profiles or mode~=nil and not profiles[mode] then return false end
     if S.mode(vehicle)==mode then return true end
-    vehicle:getModData().VSCAircraftStorage=mode
+    vehicle:getModData()[storageKey]=mode
+    local part=storagePart(vehicle,profiles)
+    if part then part:getModData()[storageKey]=mode or false end
     S.apply(vehicle)
-    vehicle:transmitModData()
+    if isServer() and part then
+        vehicle:transmitPartModData(part)
+        vehicle:flagForHotSave()
+    else
+        vehicle:transmitModData()
+    end
     return true
 end
 

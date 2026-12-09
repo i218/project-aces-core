@@ -1,0 +1,5 @@
+[h1]Project Aces Core — 0.0.251[/h1]
+[list]
+[*]Multiplayer now clears stale flight control state when the pilot dies, leaves the aircraft or switches to a replacement that reuses its network ID.
+[*]Fixed the controller poll hook used by flightstick and pedal inputs on the supported Zombie Buddy loader.
+[/list]

@@ -4,17 +4,21 @@ require 'VSC/IsometricOutline'
 require 'VSC/IsometricPresentation'
 require 'Vehicles/ISUI/ISVehicleMenu'
 require 'Vehicles/TimedActions/ISEnterVehicle'
+require 'TimedActions/ISBaseTimedAction'
 require 'TimedActions/ISTimedActionQueue'
 
 local S=VSC.AircraftStorage
-local Action=ISBaseTimedAction:derive('VSCAircraftUnpackAction')
+local Action=ISBaseTimedAction:derive('VSCAircraftStorageAction')
 
 function Action:isValid()return S.canChange(self.character,self.aircraft,self.operation)end
 function Action:waitToStart()
     self.character:faceThisObject(self.aircraft)
     return self.character:shouldBeTurning()
 end
-function Action:start()self:setActionAnim('VehicleWorkOnMid')end
+function Action:start()
+    self:setActionAnim('VehicleWorkOnMid')
+    self:setOverrideHandModels(nil,nil)
+end
 function Action:perform()
     if self:isValid() then
         if isClient() then
@@ -28,9 +32,11 @@ end
 
 local function queue(player,vehicle,operation)
     if not S.canChange(player,vehicle,operation) then return end
-    local action=ISBaseTimedAction.new(Action,player)
+    local action=Action:new(player)
     action.aircraft=vehicle;action.operation=operation;action.maxTime=player:isTimedActionInstant() and 1 or 150
-    action.stopOnWalk=true;action.stopOnRun=true
+    -- The context-menu button can share an input with aim.
+    action.stopOnAim=false
+    action.jobType=getText(operation=='pack' and 'UI_VSC_AircraftPack' or 'UI_VSC_AircraftUnpack')
     ISTimedActionQueue.add(action)
 end
 

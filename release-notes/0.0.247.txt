@@ -1,0 +1,5 @@
+[h1]Project Aces Core — 0.0.247[/h1]
+[list]
+[*]Aircraft packing and unpacking now synchronize through the vehicle's transport-cover part in multiplayer. The state persists with the vehicle, including for existing saves.
+[*]Reduced the cost of clicking detailed aircraft silhouettes in isometric view. Aircraft parts outside the stock vehicle bounds remain clickable.
+[/list]

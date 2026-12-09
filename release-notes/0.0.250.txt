@@ -1,0 +1,4 @@
+[h1]Project Aces Core — 0.0.250[/h1]
+[list]
+[*]Server-side aircraft streaming anticipates short gaps between accepted movement updates. The loading cone keeps covering the aircraft's last known position and can reach up to two chunks farther ahead during continuous flight.
+[/list]

@@ -217,14 +217,18 @@ function T.capture(vehicle)
     return state
 end
 
-function T.spawn(state, square, heading)
+function T.spawn(state, square, heading, marker, stage)
     assert(not isClient() and (state.version==1 or state.version==2), "unsupported transport state")
     local saved=state.portable
+    if state.native and VSCSpawnVehicleTransportStaged then
+        return VSCSpawnVehicleTransportStaged(state.native,saved.script,square,heading,marker,stage),true
+    end
     if state.native and VSCSpawnVehicleTransport then
         return VSCSpawnVehicleTransport(state.native,saved.script,square,heading),true
     end
-    return keys.spawnReplacement(saved.script,{id=saved.keyId},function()
-        return addVehicleDebug(saved.script,IsoDirections.N,saved.skin,square)
+    return keys.spawnReplacement(saved.script,{id=saved.keyId,marker=marker,stage=stage},function()
+        local vehicle=addVehicleDebug(saved.script,IsoDirections.N,saved.skin,square)
+        if vehicle and vehicle:getSqlId()>0 then return vehicle end
     end)
 end
 

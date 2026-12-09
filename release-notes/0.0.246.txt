@@ -1,0 +1,4 @@
+[h1]Project Aces Core — 0.0.246[/h1]
+[list]
+[*]Fixed the physical placement height when unloading transport cargo through Core, including on elevated floors and in basements. The vehicle keeps its saved height offset relative to the destination floor.
+[/list]

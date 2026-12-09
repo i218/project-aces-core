@@ -31,6 +31,10 @@ The in-game and sandbox setting keys retain their existing storage names so curr
 
 Run `python build-workshop.py` to assemble a local Workshop package. For GitHub ZIPs, run `python tools/github-release.py`. Building the optional Java component requires a local copy of the game and the Zombie Buddy SDK.
 
+Run **Core checks** from the GitHub Actions tab to execute the same checks as the release workflow without packaging or publishing a release. It exercises lease and cargo scenarios with Lua 5.1 and runs the aircraft prediction test against the packaged Bridge JAR. From the repository root, run `lua5.1 tests/RuntimeChecks.lua` to repeat the Lua checks.
+
+After a game or dependency update, run `tests/test-patch-signatures.ps1` with the installed game directory, Zombie Buddy JAR and a compatible JDK. Pass installed integration JARs with `-OptionalJars` and their class prefixes with `-RequiredPrefixes` to check that profile. Run once per supported game build. The test uses the installed Zombie Buddy matcher and reports missing optional targets and signature mismatches.
+
 ## License
 
 See [permissions and third-party notices](LICENSE.md).

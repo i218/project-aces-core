@@ -1,0 +1,5 @@
+[h1]Project Aces Core — 0.0.248[/h1]
+[list]
+[*]A refused vehicle placement releases the cargo slot so the unload can be retried.
+[*]Interrupted cargo transfers are reconciled when the world reloads. If the aircraft was already placed, the old cargo entry is cleared.
+[/list]

@@ -111,6 +111,28 @@ function S.canopyPosition(vehicle)
     local record=S.records[vehicle:getId()]
     return record and record.canopyPosition
 end
+local function modelPose(record,g,controlValues,attitude,gear,compression)
+    local d=g.definition
+    if d.gauge then
+        return VSC.CockpitInstruments.pose(record.gauges or VSC.CockpitInstruments.values(nil),d.gauge,record.definition.modelInvertX)
+    elseif d.cockpit then
+        return VSC.CockpitControls.pose(controlValues,d.cockpit,record.definition.modelInvertX)
+    elseif d.effect then
+        local offset,rotate=A.pose(d.axis,d.pivot,math.sin(record.effects.phase)*d.limit,record.definition.modelInvertX)
+        if d.effect.travel then
+            offset=M.add(offset,M.scale(d.effect.travel,1-(record.effects[d.effect.kind] or 0)))
+        end
+        return offset,rotate
+    elseif d.attitude then
+        return A.attitudePose(attitude,d.attitude,record.definition.modelInvertX)
+    elseif d.engineSpin then
+        return A.pose(d.axis,d.pivot,g.spin,record.definition.modelInvertX)
+    elseif d.wheelPart then
+        return A.wheelPose(d.axis,d.pivot,g.angle,d.wheelPivot,g.spin,d.wheelAxis,
+            record.definition.modelInvertX,d.retraction,gear,d.compression,compression)
+    end
+    return A.pose(d.axis,d.pivot,g.angle,record.definition.modelInvertX,d.retraction,gear,d.compression,compression)
+end
 function S.update(record,targets,canopy,dt,canopyPresent,wheelSpeed,orientation,instruments,contact)
     local p=VSC.RetractableGear and VSC.RetractableGear.position(record.vehicle,record.definition) or 1
     record.gearPosition=A.approach(record.gearPosition or p,p,1,dt)
@@ -159,34 +181,27 @@ function S.update(record,targets,canopy,dt,canopyPresent,wheelSpeed,orientation,
             if d.channel=="nose" and record.gearPosition<.999 then target=0 end
             g.angle=A.approach(g.angle,target,d.rate,dt)
             if d.channel=="canopy" and d.limit~=0 then record.canopyPosition=M.clamp(g.angle/(d.limit*d.sign),0,1) end
-            local offset,rotate
-            if d.gauge then
-                offset,rotate=VSC.CockpitInstruments.pose(record.gauges or VSC.CockpitInstruments.values(nil),d.gauge,record.definition.modelInvertX)
-            elseif d.cockpit then
-                offset,rotate=VSC.CockpitControls.pose(controlValues,d.cockpit,record.definition.modelInvertX)
-            elseif d.effect then
-                offset,rotate=A.pose(d.axis,d.pivot,math.sin(record.effects.phase)*d.limit,record.definition.modelInvertX)
-                if d.effect.travel then
-                    local amount=record.effects[d.effect.kind] or 0
-                    local shift=VSC.Math.scale(d.effect.travel,1-amount)
-                    offset=VSC.Math.add(offset,shift)
-                end
-            elseif d.attitude then
-                offset,rotate=A.attitudePose(attitude,d.attitude,record.definition.modelInvertX)
-            elseif d.engineSpin then
+            if d.engineSpin then
                 g.spin=record.engineAngle or 0
-                offset,rotate=A.pose(d.axis,d.pivot,g.spin,record.definition.modelInvertX)
-            elseif d.wheelPart then
-                if not (gearSleeping and d.retraction) then g.spin=(g.spin+math.deg((wheelSpeed or 0)/d.wheelRadius)*dt)%360 end
-                offset,rotate=A.wheelPose(d.axis,d.pivot,g.angle,d.wheelPivot,g.spin,d.wheelAxis,record.definition.modelInvertX,d.retraction,record.gearPosition,d.compression,d.compression and record.compression[d.compression.probe])
-            else offset,rotate=A.pose(d.axis,d.pivot,g.angle,record.definition.modelInvertX,d.retraction,record.gearPosition,d.compression,d.compression and record.compression[d.compression.probe]) end
-            if d.channel=="canopy" then offset=A.canopySeat(offset,g.angle,d.limit,record.definition.canopy) end
+            elseif d.wheelPart and not (gearSleeping and d.retraction) then
+                g.spin=(g.spin+math.deg((wheelSpeed or 0)/d.wheelRadius)*dt)%360
+            end
+            local gear=d.retraction and record.gearPosition
+            local compression=d.compression and record.compression[d.compression.probe]
             local old=g.pose
-            if not old or old.ox~=offset.x or old.oy~=offset.y or old.oz~=offset.z
-                or old.rx~=rotate.x or old.ry~=rotate.y or old.rz~=rotate.z then
-                g.model:getOffset():set(offset.x,offset.y,offset.z)
-                g.model:getRotate():set(rotate.x,rotate.y,rotate.z)
-                g.pose={ox=offset.x,oy=offset.y,oz=offset.z,rx=rotate.x,ry=rotate.y,rz=rotate.z}
+            -- Opaque airframe and gear poses depend only on these inputs.
+            -- Reuse a settled pose, including while parked outside the cockpit.
+            if not old or d.gauge or d.cockpit or d.effect or d.attitude
+                or g.poseAngle~=g.angle or g.poseSpin~=g.spin or g.poseGear~=gear or g.poseCompression~=compression then
+                local offset,rotate=modelPose(record,g,controlValues,attitude,gear,compression)
+                if d.channel=="canopy" then offset=A.canopySeat(offset,g.angle,d.limit,record.definition.canopy) end
+                if not old or old.ox~=offset.x or old.oy~=offset.y or old.oz~=offset.z
+                    or old.rx~=rotate.x or old.ry~=rotate.y or old.rz~=rotate.z then
+                    g.model:getOffset():set(offset.x,offset.y,offset.z)
+                    g.model:getRotate():set(rotate.x,rotate.y,rotate.z)
+                    g.pose={ox=offset.x,oy=offset.y,oz=offset.z,rx=rotate.x,ry=rotate.y,rz=rotate.z}
+                end
+                g.poseAngle,g.poseSpin,g.poseGear,g.poseCompression=g.angle,g.spin,gear,compression
             end
             -- Cache only after the exact final stowed pose and neutral steering
             -- have been evaluated; never skip the last animation frame.

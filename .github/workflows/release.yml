@@ -8,8 +8,11 @@ concurrency:
   group: release-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: false
 jobs:
-  release:
+  checks:
     if: ${{ !github.event.deleted }}
+    uses: ./.github/workflows/checks.yml
+  release:
+    needs: checks
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
@@ -23,12 +26,6 @@ jobs:
           persist-credentials: false
       - name: Install source audit decoder
         run: python3 -m pip install zstandard==0.25.0
-      - name: Test release batching
-        run: python3 -m unittest discover -s tests -p '*Release*Tests.py' -v
-      - name: Test runtime boundary
-        run: python3 -m unittest discover -s tests -p PackageContentTests.py -v
-      - name: Audit release contents
-        run: python3 tests/RepositoryAudit.py
       - name: Package and publish one release
         env:
           GH_TOKEN: ${{ github.token }}

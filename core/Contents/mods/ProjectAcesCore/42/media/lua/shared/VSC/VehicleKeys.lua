@@ -46,12 +46,13 @@ end
 function K.spawning(v)
     if authority() and K.pending and tostring(v:getScriptName())==K.pending.script then
         K.identity(v,K.pending)
+        if K.pending.marker then v:getModData()[K.pending.marker]=K.pending.stage end
     end
 end
 -- Apply the original lock before native spawn placement can create a key nearby.
 function K.spawnReplacement(script,state,spawn)
     local previous=K.pending
-    K.pending={script=script,id=state.id}
+    K.pending={script=script,id=state.id,marker=state.marker,stage=state.stage}
     local ok,value=pcall(spawn)
     K.pending=previous
     if not ok then error(value) end

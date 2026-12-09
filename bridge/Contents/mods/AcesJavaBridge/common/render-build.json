@@ -125,7 +125,7 @@
     "PatchCockpitTextureFilter.java": "d212f70c96e1e5a7aac3bdc6c6ed1f7b5e2c4a9e5dda5f587551c5005bda8bc1",
     "PatchDetachedSeatQuery.java": "2ab244f934bf909ff879e078bbf2debf0083f3bb8ed7acb9d5459aceeb28b070",
     "PatchEye.java": "5d17f22c10f4a3a731ddabb1a824e8fad6015ec4fc417f6e241812fbc018a2f1",
-    "PatchFlightPedalPoll.java": "289c1e06f59f1fc324442bbfdcd78f42eb087e105fb0f0cdc1b095241418d828",
+    "PatchFlightPedalPoll.java": "d3523daa81aaa3397e1c363bb0afd74bec3d43e1f630d9b654fce26716daf42c",
     "PatchGlassMesh.java": "500a66e8d31e633c090f62304eb57f160c2740725750b863cdee0e7224748563",
     "PatchGlassOrder.java": "ac3635fab1ba7b18caac6fbe233fb67b61529db2f5ad0f2a9c1c49b4dbe9aeca",
     "PatchHead.java": "9231e0c3aa1831042f753e4e2ba9c591e8840721f72e60ba5da81e6b3a20659e",
@@ -171,13 +171,14 @@
     "PatchViewpointLandingLight.java": "4d86c0a2cdb0bbbb6044433909d5dc92f82f058b525ef86ab59f0c9dd5f55be3",
     "PilotRender.java": "cefc211d647043f5b75fcfb34753e44f8f9e8b4c07bea7f4b3b3a0d63c000b2d",
     "PzvrCockpit.java": "81cd13a2bc711c7c6f006573c93445ff96e3f50ff07664d6a1a7fac2e951cf25",
-    "RayLoadingPlan.java": "54006c9826ad07e8c751710c94f1d03a3bf499da48a0e6f65119fbb6c41707b5",
-    "ServerAircraftRayLoading.java": "1e639b3e9dccd63b977e63ef80844ba08bcb3f88d5c8f7ced011d3394afd4e74",
+    "RayLoadingPlan.java": "6cfd33993d53e8a3dd797849fdb3d6bbc3826699d6549a7e96abab2be39d4695",
+    "ServerAircraftPrediction.java": "31ee6da02820abf87efe8a8d4bf76bf01629ab0374a71526c71bea920d84dc04",
+    "ServerAircraftRayLoading.java": "a5c9899dc4084fbae855f8302a70660ab3ca9b4b51efb8cdaaa772165767fa64",
     "ServerBombLoading.java": "0499b63b7190e562719b96b5d8360df4287e34d6da22b57b5eb70c522b275c0e",
     "StockMenuAudio.java": "e0c5bd53305d85d7dc28dae2de3f6af3f50a33ae4d9238804bbc52913139f2ad",
-    "VehicleTransport.java": "036639525be837237334ff4399ce5ad5a4610ee3ba4d9e3dc4f17f2278b14f2c",
+    "VehicleTransport.java": "680d0aa7e004d7b4c14d0a3a797bbad35ab9e4c4e59b79986b859b20b98d99aa",
     "WhereIsMyCarSymbols.java": "74d0677d26746ae6a625511cd8bade0a71a08714515e824fcd69e298d7b064fc",
     "WorldParticleRender.java": "d0cabf97abe7d99a770fe1eead04386c99dabe42edc5e9fec187567f48dcd085"
   },
-  "jarSha256": "d5fd9f1f0a6e68f7581d410e6fdfd8963dad2925c82248b89fc9245337a6a1bc"
+  "jarSha256": "8812ca9a403b529f334a160b38ba3709aa52164f42fbbbb9d8107ea578a85a9b"
 }

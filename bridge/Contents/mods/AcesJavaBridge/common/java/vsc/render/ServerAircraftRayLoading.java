@@ -30,7 +30,8 @@ public final class ServerAircraftRayLoading {
     private static final class Flight {
         final UdpConnection connection;
         final BaseVehicle vehicle;
-        final RayLoadingPlan plan = new RayLoadingPlan();
+        RayLoadingPlan plan = new RayLoadingPlan();
+        final ServerAircraftPrediction prediction = new ServerAircraftPrediction();
         final Set<Long> cells = new LinkedHashSet<>();
         long nextSample;
 
@@ -39,12 +40,23 @@ public final class ServerAircraftRayLoading {
             this.vehicle = vehicle;
         }
 
-        void sample(ServerMap map, IsoMetaGrid grid, long now) {
+        void sample(ServerMap map, IsoMetaGrid grid, IsoPlayer pilot, long now) {
+            var velocity = vehicle.jniLinearVelocity;
+            boolean authorized = vehicle.getNetPlayerId() == pilot.getOnlineID()
+                && vehicle.hasAuthorization(connection) && !AircraftStreamingMotion.waitingForChunks(vehicle);
+            var forecast = prediction.sample(vehicle.networkUpdateTime, now, vehicle.getX(), vehicle.getY(),
+                velocity.x, velocity.z, authorized);
+            if (forecast == null || forecast.reset()) {
+                plan = new RayLoadingPlan();
+                cells.clear();
+                nextSample = 0;
+            }
+            if (forecast == null) return;
             if (nextSample != 0 && now - nextSample < 0) return;
             nextSample = now + SAMPLE_NS;
-            var velocity = vehicle.jniLinearVelocity;
             // Keep room for maneuver history even when the current cone fills its own chunk budget.
-            plan.update(vehicle.getX(), vehicle.getY(), velocity.x, velocity.z, RayLoadingPlan.MAX, HISTORY_CHUNKS);
+            plan.update(forecast.x(), forecast.y(), forecast.vx(), forecast.vy(),
+                RayLoadingPlan.MAX, HISTORY_CHUNKS, forecast.leadTiles());
             cells.clear();
             for (long chunk : plan.keys()) {
                 int x = RayLoadingPlan.x(chunk), y = RayLoadingPlan.y(chunk);
@@ -93,7 +105,7 @@ public final class ServerAircraftRayLoading {
                     flight = new Flight(connection, vehicle);
                     flights.put(pilot, flight);
                 }
-                flight.sample(map, grid, now);
+                flight.sample(map, grid, pilot, now);
             }
         }
         // Reconcile pilot ownership every server tick, even between geometry samples.

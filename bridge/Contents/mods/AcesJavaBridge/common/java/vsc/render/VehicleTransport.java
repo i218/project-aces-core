@@ -11,7 +11,6 @@ import se.krka.kahlua.vm.KahluaTable;
 import zombie.Lua.LuaManager;
 import zombie.ZomboidFileSystem;
 import zombie.core.logger.ExceptionLogger;
-import zombie.core.physics.Transform;
 import zombie.iso.IsoGridSquare;
 import zombie.iso.IsoObject;
 import zombie.iso.IsoWorld;
@@ -19,12 +18,25 @@ import zombie.network.GameClient;
 import zombie.scripting.ScriptManager;
 import zombie.vehicles.BaseVehicle;
 import zombie.vehicles.VehiclesDB2;
+import zombie.world.moddata.GlobalModData;
 
 /** Full stock vehicle save format for server-owned transport. Lua owns the transaction. */
 public final class VehicleTransport {
     private static final int MAX_BYTES = 16 * 1024 * 1024;
     private static final int SEGMENT = 8192;
     private VehicleTransport() {}
+
+    @LuaMethod(name="VSCCheckpointVehicleCargo",global=true)
+    public static boolean checkpointCargo() {
+        if (GameClient.client) return false;
+        try {
+            GlobalModData.instance.save();
+            return true;
+        } catch (java.io.IOException ex) {
+            ExceptionLogger.logException(ex);
+            return false;
+        }
+    }
 
     @LuaMethod(name="VSCCaptureVehicleTransport", global=true)
     public static KahluaTable capture(BaseVehicle vehicle) {
@@ -50,6 +62,12 @@ public final class VehicleTransport {
 
     @LuaMethod(name="VSCSpawnVehicleTransport", global=true)
     public static BaseVehicle spawn(KahluaTable snapshot, String script, IsoGridSquare square, double heading) {
+        return spawnStaged(snapshot,script,square,heading,null,null);
+    }
+
+    @LuaMethod(name="VSCSpawnVehicleTransportStaged", global=true)
+    public static BaseVehicle spawnStaged(KahluaTable snapshot, String script, IsoGridSquare square, double heading,
+                                          String marker, String stage) {
         if (GameClient.client || snapshot == null || square == null || !square.TreatAsSolidFloor()
                 || !Double.isFinite(heading) || ScriptManager.instance.getVehicle(script) == null) return null;
         BaseVehicle vehicle = null;
@@ -67,21 +85,19 @@ public final class VehicleTransport {
             vehicle.setY(square.getY() + .5f);
             vehicle.setZ(level);
             float height = ((Number) snapshot.rawget("height")).floatValue();
+            if (!Float.isFinite(height)) throw new java.io.IOException("invalid saved transport height");
             vehicle.savedPhysicsZ = level * BaseVehicle.PHYSICS_Z_SCALE * 3f + height;
             vehicle.savedRot.rotationY((float) Math.toRadians(heading));
             vehicle.jniTransform.setRotation(vehicle.savedRot);
             vehicle.chunk = square.getChunk();
             vehicle.setCurrentSquare(square);
+            if (marker != null) vehicle.getModData().rawset(marker,stage);
             VehiclesDB2.instance.setVehicleLoaded(vehicle);
             VehiclesDB2.instance.setVehicleUnloaded(vehicle);
             vehicle.chunk.vehicles.add(vehicle);
             published = true;
+            // createPhysics consumes savedPhysicsZ and resets it to NaN.
             vehicle.addToWorld();
-            if (Float.isFinite(height)) {
-                Transform transform = vehicle.getWorldTransform(new Transform());
-                transform.origin.y = vehicle.savedPhysicsZ;
-                vehicle.setWorldTransform(transform);
-            }
             vehicle.setZ(level);
             vehicle.setCurrentSquare(square);
             return vehicle;
@@ -152,17 +168,47 @@ public final class VehicleTransport {
 
     @LuaMethod(name="VSCVehicleTransportSaved",global=true)
     public static boolean saved(int id, String receipt) {
-        if (GameClient.client || id < 1 || receipt == null || receipt.length() != 36) return false;
+        return "marked".equals(record(id,receipt));
+    }
+
+    @LuaMethod(name="VSCVehicleTransportRecord",global=true)
+    public static String record(int id, String receipt) {
+        if (GameClient.client || id < 1 || (receipt!=null && receipt.length()!=36)) return "unknown";
         var path=Path.of(ZomboidFileSystem.instance.getCurrentSaveDir()).toAbsolutePath().resolve("vehicles.db");
-        if (!Files.isRegularFile(path)) return false;
+        if (!Files.isRegularFile(path)) return "unknown";
         try (var connection=DriverManager.getConnection("jdbc:sqlite:"+path.toUri()+"?mode=ro");
-             var query=connection.prepareStatement("SELECT 1 FROM vehicles WHERE id=? AND instr(data,?)>0")) {
+             var query=connection.prepareStatement("SELECT instr(data,?),instr(data,?) FROM vehicles WHERE id=?")) {
             query.setQueryTimeout(1);
-            query.setInt(1,id);
-            query.setBytes(2,receipt.getBytes(StandardCharsets.UTF_8));
-            try (var rows=query.executeQuery()) { return rows.next(); }
+            query.setBytes(1,receipt==null ? null : receipt.getBytes(StandardCharsets.UTF_8));
+            query.setBytes(2,receipt==null ? null : ("pending."+receipt).getBytes(StandardCharsets.UTF_8));
+            query.setInt(3,id);
+            try (var rows=query.executeQuery()) {
+                if (!rows.next()) return "missing";
+                if (rows.getInt(2)>0) return "partial";
+                if (rows.getInt(1)>0) return "marked";
+                return "present";
+            }
         } catch (java.sql.SQLException ex) {
-            return false;
+            return "unknown";
+        }
+    }
+
+    @LuaMethod(name="VSCFindVehicleTransportRecord",global=true)
+    public static String findRecord(String receipt) {
+        if (GameClient.client || receipt==null || receipt.length()!=36) return "unknown";
+        var path=Path.of(ZomboidFileSystem.instance.getCurrentSaveDir()).toAbsolutePath().resolve("vehicles.db");
+        if (!Files.isRegularFile(path)) return "unknown";
+        try (var connection=DriverManager.getConnection("jdbc:sqlite:"+path.toUri()+"?mode=ro");
+             var query=connection.prepareStatement("SELECT instr(data,?) FROM vehicles WHERE instr(data,?)>0 LIMIT 1")) {
+            query.setQueryTimeout(1);
+            query.setBytes(1,("pending."+receipt).getBytes(StandardCharsets.UTF_8));
+            query.setBytes(2,receipt.getBytes(StandardCharsets.UTF_8));
+            try (var rows=query.executeQuery()) {
+                if (!rows.next()) return "missing";
+                return rows.getInt(1)>0 ? "partial" : "marked";
+            }
+        } catch (java.sql.SQLException ex) {
+            return "unknown";
         }
     }
 }

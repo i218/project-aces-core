@@ -8,12 +8,12 @@ function VSC.Protocol.valid(args)
         and VSC.Math.finite(args.vehicleId) and args.vehicleId==math.floor(args.vehicleId)
 end
 function VSC.Protocol.authorize(player,args,state,now)
-    if not VSC.Protocol.valid(args) or not player or not VSC.Math.finite(now) then return nil,"invalid request" end
+    if not VSC.Protocol.valid(args) or not player or player:isDead() or not VSC.Math.finite(now) then return nil,"invalid request" end
     if args.bench and not (isDebugEnabled and isDebugEnabled()) then return nil,"laboratory requires debug" end
     local vehicle=player:getVehicle()
     if not vehicle or vehicle:getId()~=args.vehicleId or vehicle:getDriver()~=player
         or not VSC.Registry.get(vehicle) then return nil,"driver/vehicle mismatch" end
-    if state and state.owner==player then
+    if state and state.owner==player and state.vehicle==vehicle then
         if args.sequence<=state.sequence then return nil,"replayed sequence" end
         if now-state.lastRequest<VSC.Protocol.requestGapMs then return nil,"request rate" end
     end

@@ -1,7 +1,7 @@
 name=Zomboid - Project Aces Core
 id=ProjectAcesCore
 description=Experimental three-axis vehicle physics and aircraft systems.
-modversion=0.0.245
+modversion=0.0.251
 versionMin=42.21
 versionMax=42.22
 icon=icon.png

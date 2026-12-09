@@ -1,0 +1,5 @@
+[h1]Project Aces Core — 0.0.249[/h1]
+[list]
+[*]Aircraft animation reuses unchanged poses for the airframe, landing gear and wheels, avoiding repeated calculations while parked.
+[*]Aircraft context menus build the debug Set Script lists only when the player selects that entry, reducing the right-click pause with large vehicle mod lists.
+[/list]

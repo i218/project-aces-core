@@ -13,6 +13,9 @@ public final class RayLoadingPlan {
   return update(x,y,vx,vy,cap,Math.min(MAX,cap));
  }
  Set<Long> update(double x,double y,double vx,double vy,int coneCap,int historyCap){
+  return update(x,y,vx,vy,coneCap,historyCap,0);
+ }
+ Set<Long> update(double x,double y,double vx,double vy,int coneCap,int historyCap,double leadTiles){
   if(!Double.isFinite(x+y+vx+vy)||Math.abs(x)>260000||Math.abs(y)>260000||Math.hypot(vx,vy)>2000){retained.clear();reset=true;return keys();}
   double speed=Math.hypot(vx,vy),cx=x/CHUNK,cy=y/CHUNK;
   reset=Double.isFinite(lastX)&&Math.hypot(x-lastX,y-lastY)>Math.max(96,speed*.5+32);
@@ -21,7 +24,7 @@ public final class RayLoadingPlan {
   boolean accelerating=Double.isFinite(lowSpeed)&&speed>lowSpeed+Math.max(3,lowSpeed*.08);
   lowSpeed=!Double.isFinite(lowSpeed)||accelerating?speed:Math.min(lowSpeed,speed);
   if(speed>1){dx=vx/speed;dy=vy/speed;}
-  length=4+Math.min(150,speed)*.16;width=1+4/(1+speed/25);
+  length=4+Math.min(150,speed)*.16+leadTiles/CHUNK;width=1+4/(1+speed/25);
   var cone=new ArrayList<Long>();int reach=(int)Math.ceil(length+width+2);
   for(int xx=(int)Math.floor(cx)-reach;xx<=(int)Math.floor(cx)+reach;xx++)for(int yy=(int)Math.floor(cy)-reach;yy<=(int)Math.floor(cy)+reach;yy++){
    double ox=xx+.5-cx,oy=yy+.5-cy,along=ox*dx+oy*dy,side=Math.abs(ox*dy-oy*dx);

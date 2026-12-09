@@ -1,7 +1,22 @@
 require "Vehicles/ISUI/ISVehicleMenu"
+require "VSC/Registry"
 VSC=VSC or {}
 VSC.VehicleMenuCompat={}
 local C=VSC.VehicleMenuCompat
+local stockSetScript=ISVehicleMenu.addSetScriptMenu
+if stockSetScript then
+    local function openSetScript(player,vehicle,parent)
+        if vehicle:isRemovedFromWorld() then return end
+        local menu=ISContextMenu.get(player:getPlayerNum(),parent.x,parent.y)
+        stockSetScript(menu,player,vehicle)
+    end
+    function ISVehicleMenu.addSetScriptMenu(context,player,vehicle)
+        if not VSC.Registry.get(vehicle) then return stockSetScript(context,player,vehicle) end
+        -- The stock helper creates options for every installed vehicle script.
+        -- Opening the aircraft's world menu should not build those lists.
+        context:addOption("Set Script...",player,openSetScript,vehicle,context)
+    end
+end
 -- ISContextMenu supplies target + ten parameters even to one-argument Java methods.
 -- Match the Java callback itself, never an English label or a vehicle script name.
 local function reloadOne(scriptName)

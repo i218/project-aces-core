@@ -687,6 +687,7 @@
       "common/java/vsc/render/PilotRender.java",
       "common/java/vsc/render/RayLoadingPlan.java",
       "common/java/vsc/render/ServerAircraftRayLoading.java",
+      "common/java/vsc/render/ServerAircraftPrediction.java",
       "common/java/vsc/render/ServerBombLoading.java",
       "common/java/vsc/render/WorldParticleRender.java",
       "common/java/vsc/render/PatchStockMenuAudio.java",
