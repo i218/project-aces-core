@@ -1,0 +1,33 @@
+module Base {
+ model VSC_AmmoCart { mesh = VSC_AmmoCart, shader = vehicle, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartWheelFrontLeft { mesh = VSC_AmmoCartWheelFrontLeft, texture = Vehicles/VSC_AmmoCart, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartWheelFrontRight { mesh = VSC_AmmoCartWheelFrontRight, texture = Vehicles/VSC_AmmoCart, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartWheelRearRight { mesh = VSC_AmmoCartWheelRearRight, texture = Vehicles/VSC_AmmoCart, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartWheelRearLeft { mesh = VSC_AmmoCartWheelRearLeft, texture = Vehicles/VSC_AmmoCart, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartLoadAIM9L { mesh = VSC_AmmoCartLoadAIM9L, texture = VSC_AmmoCartStoreAIM9L, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartLoadAIM9M { mesh = VSC_AmmoCartLoadAIM9M, texture = VSC_AmmoCartStoreAIM9M, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartLoadAIM9X { mesh = VSC_AmmoCartLoadAIM9X, texture = VSC_AmmoCartStoreAIM9X, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartLoadCATM9L { mesh = VSC_AmmoCartLoadCATM9L, texture = VSC_AmmoCartStoreCATM9L, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartLoadAIM7F { mesh = VSC_AmmoCartLoadAIM7F, texture = VSC_AmmoCartStoreAIM7F, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartLoadAIM120B { mesh = VSC_AmmoCartLoadAIM120B, texture = VSC_AmmoCartStoreAIM120B, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartLoadAGM65B { mesh = VSC_AmmoCartLoadAGM65B, texture = VSC_AmmoCartStoreAGM65B, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartLoadAGM65D { mesh = VSC_AmmoCartLoadAGM65D, texture = VSC_AmmoCartStoreAGM65D, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartLoadAGM84 { mesh = VSC_AmmoCartLoadAGM84, texture = VSC_AmmoCartStoreAGM84, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartLoadAGM88 { mesh = VSC_AmmoCartLoadAGM88, texture = VSC_AmmoCartStoreAGM88, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartLoadAGM119 { mesh = VSC_AmmoCartLoadAGM119, texture = VSC_AmmoCartStoreAGM119, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartLoadAGM154A { mesh = VSC_AmmoCartLoadAGM154A, texture = VSC_AmmoCartStoreAGM154A, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartLoadAGM158 { mesh = VSC_AmmoCartLoadAGM158, texture = VSC_AmmoCartStoreAGM158, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartLoadMK82 { mesh = VSC_AmmoCartLoadMK82, texture = VSC_AmmoCartStoreMK82, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartLoadMK82AIR { mesh = VSC_AmmoCartLoadMK82AIR, texture = VSC_AmmoCartStoreMK82AIR, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartLoadMK83 { mesh = VSC_AmmoCartLoadMK83, texture = VSC_AmmoCartStoreMK83, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartLoadMK84 { mesh = VSC_AmmoCartLoadMK84, texture = VSC_AmmoCartStoreMK84, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartLoadGBU12 { mesh = VSC_AmmoCartLoadGBU12, texture = VSC_AmmoCartStoreGBU12, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartLoadGBU24 { mesh = VSC_AmmoCartLoadGBU24, texture = VSC_AmmoCartStoreGBU24, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartLoadGBU31 { mesh = VSC_AmmoCartLoadGBU31, texture = VSC_AmmoCartStoreGBU31, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartLoadGBU54 { mesh = VSC_AmmoCartLoadGBU54, texture = VSC_AmmoCartStoreGBU54, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartLoadCBU87 { mesh = VSC_AmmoCartLoadCBU87, texture = VSC_AmmoCartStoreCBU87, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartLoadCBU105 { mesh = VSC_AmmoCartLoadCBU105, texture = VSC_AmmoCartStoreCBU105, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartLoadB617 { mesh = VSC_AmmoCartLoadB617, texture = VSC_AmmoCartStoreB617, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartLoadB6112 { mesh = VSC_AmmoCartLoadB6112, texture = VSC_AmmoCartStoreB6112, static = true, invertX = false, scale = 1.0, }
+ model VSC_AmmoCartLoadLAU68 { mesh = VSC_AmmoCartLoadLAU68, texture = VSC_AmmoCartStoreLAU68, static = true, invertX = false, scale = 1.0, }
+}

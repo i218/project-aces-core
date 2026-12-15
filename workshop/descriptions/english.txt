@@ -1,0 +1,73 @@
+[h1]PROJECT ACES CORE[/h1]
+[b]The shared systems behind Project Aces aircraft.[/b]
+[i]Aircraft are installed separately.[/i]
+
+[hr][/hr]
+[h2]Flight, systems & controls[/h2]
+[list]
+[*][b]Flight controls[/b] and shared aircraft systems, with sandbox settings.
+[*][b]A dedicated dashboard:[/b] four layouts, adjustable panel size, a compact view and an expandable component-status panel. Colour-graded condition and separated rows keep the essentials readable.
+[*][b]Live navigation and radar-warning displays[/b] for compatible cockpits.
+[*][b]Keyboard and gamepad[/b] controls.
+[*][b]VR via [url=https://steamcommunity.com/workshop/filedetails/?id=3816830877]PZVR[/url].[/b] Use the dashboard, aircraft menu and status panels in VR. Enable Aces Core - Java and follow PZVR’s setup instructions.
+[*][b]Isometric visibility without Zombie Buddy:[/b] outdoor aircraft lighting, visibility above roofs and fallback drawing for aircraft and occupants omitted by the normal view.
+[*][b]IR, semi-active radar and active-radar missiles for compatible aircraft:[/b] target acquisition, missile flight, IR flare distraction, sustained radar illumination, radar midcourse updates and autonomous active seekers, with multiplayer damage protection. Compatible aircraft can tie acquisition to radar condition.
+[*][b]Aircraft keycards[/b] and a dashboard card reader. Keys can be carried in bags and keyrings.
+[*][b]Optional UI integrations:[/b] aircraft keep their own mechanics window alongside NeatUI Mechanics. With Compass Direction Indicator installed, the pilot cockpit INS supplies the map compass and aircraft heading.
+[/list]
+
+[h2]Stores & servicing[/h2]
+Choose an installed store in [b]Jettison[/b], or right-click it in aircraft mechanics. Outside the aircraft, walk up and unfasten it. From the pilot seat, release it directly. Available parts and repairs depend on the aircraft.
+
+[h2]Identification[/h2]
+[b]MENU > Identification[/b] accepts case-sensitive text, numbers and symbols.
+[list]
+[*]Matching codes identify friendly aircraft. Others remain unidentified.
+[*]The pilot or a passenger carrying its key can change the code.
+[*]Clear the field to switch identification off.
+[*]Only aircraft in the loaded area are listed.
+[/list]
+
+[hr][/hr]
+[h2]Zombie Buddy is optional[/h2]
+[b]Zombie Buddy aircraft support is needed for the full feature set.[/b] Without it, native isometric view uses assisted flight from takeoff to landing. Find its link in the dependencies of [b]Aces Core - Java[/b], the optional Java support submod included with Core.
+
+[h2]Getting started[/h2]
+[olist]
+[*]Use Project Zomboid [b]Build 42.21/42.22[/b].
+[*]Enable [b]Project Aces Core[/b] and the aircraft you want to fly.
+[*]For multiplayer, the server and players need Core and the selected aircraft packs.
+[/olist]
+After changing Zombie Buddy installation or activation, [b]restart the game[/b].
+
+[hr][/hr]
+[h2]Existing worlds[/h2]
+Aircraft packs can add one-time placements to existing worlds, including previously explored locations.
+
+[i]The mod is experimental. There is still testing and tuning ahead.[/i]
+
+[hr][/hr]
+Aircraft packs can supply an on-screen operator card with current bindings and keyboard/gamepad navigation.
+
+[h2]Experimental world loading[/h2]
+With Zombie Buddy aircraft support, the experimental ray-loading option works in single-player and multiplayer. The cone ahead of the aircraft lengthens and narrows as speed increases. Recently loaded terrain stays available through turns within a limited area. The server releases the aircraft's area when the pilot leaves the aircraft, dies or disconnects. You can toggle ray loading in the world settings during play.
+
+With Zombie Buddy aircraft support, bombs can reach targets outside the area around the aircraft in single-player and beyond all players' loaded areas in multiplayer. The game loads the terrain ahead of the bomb to check for obstacles and holds the impact area until damage is resolved.
+
+[h2]Languages[/h2]
+English, Russian and Simplified Chinese. Compatible aircraft can use red, green, blue and white display-smoke pods; mixture is limited.
+
+[h2]Ammunition cart[/h2]
+A four-wheel towable cart carries two supported weapons, one per cradle. Use the ground right-click menu beside a stopped cart to load a nearby ground store or unload directly to the ground, without carrying it in your inventory. Stored weapons appear on its supports; unloading removes their models. Standard towing and running-gear maintenance apply. No manual pushing or automatic rearming. Knox uses coordinate presets; full replacement worlds use military zones.
+
+[h2]Three viewing modes[/h2]
+Viewpoint, isometric with Zombie Buddy aircraft support, and independent isometric without Zombie Buddy. The optional Java isometric mode adds distant flat surface imagery beneath the aircraft, altitude-dependent distance/scale and high-altitude aircraft visibility. It does not load gameplay territory. Map imagery is required; distant buildings and trees are not three-dimensional. Two live mod settings control the height support and surface layer. Distant surface imagery supports one local player in solo and multiplayer.
+
+[h2]Vehicle IDs[/h2]
+[b]Base.TrailerVSCAmmo[/b] — Ammunition cart
+
+[h2]Workshop ID / Mod IDs[/h2]
+Workshop ID: [b]3824474925[/b]
+Core Mod ID: [b]ProjectAcesCore[/b]
+Optional Java Bridge Mod ID: [b]AcesJavaBridge[/b]
+For an existing save, enable Project Aces Core in that save. On a server, use ProjectAcesCore in Mods=.

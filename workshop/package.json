@@ -1,0 +1,9 @@
+{
+  "folder": "ZomboidAcesCore",
+  "mods": {
+    "ProjectAcesCore": "core/Contents/mods/ProjectAcesCore",
+    "AcesJavaBridge": "bridge/Contents/mods/AcesJavaBridge"
+  },
+  "previousModFolders": {"ProjectAcesCore": "VehicleSystemsCore"},
+  "cumulativeReleaseNotes": true
+}

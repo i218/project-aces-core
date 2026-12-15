@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/NikolaiVChr/f16",
+  "revision": "ef4f192f06243cf4061c2be794511db0576ac2f9",
+  "license": "GPL-2.0-or-later",
+  "scope": "Only ordnance visual inputs; cart body is independently CC-BY-4.0 by Tiltow",
+  "conversion": "Converted mesh inputs preserved in load-inputs; 26 copied texture aliases use VSC_AmmoCartStore prefix"
+}

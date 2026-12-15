@@ -1,0 +1,5 @@
+[h1]Project Aces Core — 0.0.252[/h1]
+[list]
+[*]Moved the Zombie Buddy notice to the left to make room for other mods' buttons in the top-right corner of the main menu.
+[*]On narrow screens, the notice and its checkbox adjust to stay on screen.
+[/list]

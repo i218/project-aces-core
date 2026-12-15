@@ -1,0 +1,4 @@
+module Base {
+ model VSC_Parachute { mesh = VSC_Parachute, texture = Vehicles/VSC_ParachuteCloth, shader = vsc_surface, static = true, invertX = true, scale = 1.0, }
+ model VSC_DetachedRoot { mesh = VSC_DetachedRoot, texture = Vehicles/VSC_DetachedInvisible, shader = vsc_detached, static = true, invertX = true, scale = 1.0, }
+}

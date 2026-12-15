@@ -1,0 +1,11 @@
+{
+  "IGUI_VehicleNameVSCPersonalChute": "Personal parachute",
+  "IGUI_VehiclePartCargo": "Cargo",
+  "IGUI_VehiclePartVSCBody": "Released body",
+  "IGUI_VehiclePartVSCFlare": "Infrared flare",
+  "IGUI_VehiclePartVSCParachute": "Parachute",
+  "IGUI_VehicleNameVSCIRDecoy": "Infrared flare",
+  "IGUI_VehicleNameTrailerVSCAmmo": "Ammunition transport cart",
+  "IGUI_VehiclePartAmmoCartA": "Weapon cradle — left",
+  "IGUI_VehiclePartAmmoCartB": "Weapon cradle — right"
+}

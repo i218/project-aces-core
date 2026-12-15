@@ -1,0 +1,23 @@
+{
+  "Sandbox_ProjectAces": "Project Aces",
+  "Sandbox_ProjectAces_TakeoffSpeedKmh": "Takeoff speed (km/h)",
+  "Sandbox_ProjectAces_TakeoffSpeedKmh_tooltip": "40–600 km/h: nominal rotation calibration at full internal fuel without external stores. 0: disable calibration and restore original pack aerodynamics. Without Zombie Buddy aircraft support the active calibration is limited to 99 km/h. Additional mass raises rotation speed. This does not set the speed limit. Reload the world.",
+  "Sandbox_ProjectAces_MaxSpeedKmh": "Maximum speed (km/h)",
+  "Sandbox_ProjectAces_MaxSpeedKmh_tooltip": "1–3000 km/h: governor for total 3D speed, including dives. 0: disable our governor. Uses physical forces; brief overshoot is possible. Without Zombie Buddy aircraft support the stock game ceiling around 122 km/h remains. The effective limit is at least rotation speed plus 10 km/h, accounting for added mass. Reload the world.",
+  "Sandbox_ProjectAces_WaterMode": "Water interaction",
+  "Sandbox_ProjectAces_WaterMode_tooltip": "1: float/resurface (default). 2: simplified water, impact damage and bounce. 0: disabled.",
+  "Sandbox_ProjectAces_FlareFires": "Fires from infrared flares",
+  "Sandbox_ProjectAces_FlareFires_tooltip": "Burning flares may ignite a loaded ground or roof surface on first contact. Water cannot ignite. Native fire and safehouse restrictions apply. FLARE SAFE in the aircraft menu predicts burnout before surface contact along the current release trajectory; UNKNOWN means map data is missing. The estimate changes with flight conditions.",
+  "Sandbox_ProjectAces_FlareFireChance": "Flare ignition chance (%%)",
+  "Sandbox_ProjectAces_FlareFireChance_tooltip": "One roll per burning flare on first surface contact. Default: 20%%. 0 disables flare fires and the safety indicator.",
+  "Sandbox_ProjectAces_FullEngineShield": "Full engine casing protection",
+  "Sandbox_ProjectAces_FullEngineShield_tooltip": "A casing with any remaining condition at impact start absorbs the entire impact. Subsequent impacts after destruction can damage the engine. Off by default. Reload the world.",
+  "Sandbox_ProjectAces_RayLoading": "Use ray-based loading [Experimental]",
+  "Sandbox_ProjectAces_RayLoading_tooltip": "Experimental forward chunk prefetch in single-player and multiplayer. The cone lengthens and narrows with speed, retaining recent maneuver areas within a bounded cache. Requires Zombie Buddy aircraft support; without it normal loading remains. Changes apply during play.",
+  "Sandbox_ProjectAces_AirframeEfficiency": "Airframe efficiency",
+  "Sandbox_ProjectAces_AirframeEfficiency_tooltip": "Lift multiplier. 1.0 preserves the original behaviour. Higher values lower the speed needed to fly with a heavy load.",
+  "Sandbox_ProjectAces_AllowAircraftSmoking": "Allow smoking in aircraft",
+  "Sandbox_ProjectAces_AllowAircraftSmoking_tooltip": "Allows smoking while seated in aircraft. Off by default.",
+  "Sandbox_ProjectAces_AircraftCigaretteLighter": "Enable aircraft cigarette lighter",
+  "Sandbox_ProjectAces_AircraftCigaretteLighter_tooltip": "Allows aircraft cigarette lighters with I Don’t Need A Lighter when smoking is allowed. Off by default."
+}

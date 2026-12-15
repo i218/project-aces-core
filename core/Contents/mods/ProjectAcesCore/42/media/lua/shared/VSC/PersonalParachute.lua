@@ -1,0 +1,2 @@
+require "VSC/DetachedBodies"
+VSC.DetachedBodies.register{script='Base.VSCPersonalChute',mass=90,clearance=.7,drag=1,radius=8,models={},transparentTextures={'VSC_DetachedInvisible.png'},kind='personal',recoverAsItem=true,personalItem='Base.VSCPersonalParachute',passenger=true,seatItem='Base.VSCDetachedSeatProxy',inside={0,0,0},eye={x=0,y=.65,z=0},parachute=true,manual=true,chuteDelay=0,chuteSpeed=5}

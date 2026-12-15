@@ -1,0 +1,11 @@
+{
+  "IGUI_VehicleNameVSCPersonalChute": "Личный парашют",
+  "IGUI_VehiclePartCargo": "Груз",
+  "IGUI_VehiclePartVSCBody": "Отделившийся объект",
+  "IGUI_VehiclePartVSCFlare": "ИК-ловушка",
+  "IGUI_VehiclePartVSCParachute": "Парашют",
+  "IGUI_VehicleNameVSCIRDecoy": "ИК-ловушка",
+  "IGUI_VehicleNameTrailerVSCAmmo": "Тележка для авиационных боеприпасов",
+  "IGUI_VehiclePartAmmoCartA": "Ложемент — левый",
+  "IGUI_VehiclePartAmmoCartB": "Ложемент — правый"
+}

@@ -1,0 +1,17 @@
+{
+  "primaryLanguage": "english",
+  "languages": {
+    "english": {
+      "title": "Project Aces Core",
+      "description": "descriptions/english.txt"
+    },
+    "russian": {
+      "title": "Project Aces Core",
+      "description": "descriptions/russian.txt"
+    },
+    "schinese": {
+      "title": "Project Aces — 航空核心",
+      "description": "descriptions/schinese.txt"
+    }
+  }
+}

@@ -1,0 +1,86 @@
+VERSION = 1,
+option VehicleSystemsCore.FullEngineShield
+{
+    type = boolean,
+    default = false,
+    page = ProjectAces,
+    translation = ProjectAces_FullEngineShield,
+}
+option VehicleSystemsCore.FlareFires
+{
+    type = boolean,
+    default = true,
+    page = ProjectAces,
+    translation = ProjectAces_FlareFires,
+}
+option VehicleSystemsCore.FlareFireChance
+{
+    type = integer,
+    min = 0,
+    max = 100,
+    default = 20,
+    page = ProjectAces,
+    translation = ProjectAces_FlareFireChance,
+}
+option VehicleSystemsCore.TakeoffSpeedKmh
+{
+    type = integer,
+    min = 0,
+    max = 600,
+    default = 99,
+    page = ProjectAces,
+    translation = ProjectAces_TakeoffSpeedKmh,
+}
+option VehicleSystemsCore.MaxSpeedKmh
+{
+    type = integer,
+    min = 0,
+    max = 3000,
+    default = 0,
+    page = ProjectAces,
+    translation = ProjectAces_MaxSpeedKmh,
+}
+
+option VehicleSystemsCore.WaterMode
+{
+    type = integer,
+    min = 0,
+    max = 2,
+    default = 1,
+    page = ProjectAces,
+    translation = ProjectAces_WaterMode,
+}
+
+option VehicleSystemsCore.RayLoading
+{
+    type = boolean,
+    default = true,
+    page = ProjectAces,
+    translation = ProjectAces_RayLoading,
+}
+
+option VehicleSystemsCore.AirframeEfficiency
+{
+    type = double,
+    min = 0.25,
+    max = 4.0,
+    default = 1.0,
+    page = ProjectAces,
+    translation = ProjectAces_AirframeEfficiency,
+}
+
+option VehicleSystemsCore.AllowAircraftSmoking
+{
+    type = boolean,
+    default = false,
+    page = ProjectAces,
+    translation = ProjectAces_AllowAircraftSmoking,
+}
+
+option VehicleSystemsCore.AircraftCigaretteLighter
+{
+    type = boolean,
+    default = false,
+    page = ProjectAces,
+    translation = ProjectAces_AircraftCigaretteLighter,
+}

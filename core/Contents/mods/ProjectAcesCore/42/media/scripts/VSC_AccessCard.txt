@@ -1,0 +1,11 @@
+module Base {
+ item VSCAircraftAccessCard {
+  ItemType = base:key, DisplayCategory = Security, Weight = 0.05,
+  Icon = VSCAircraftAccessCard, WorldStaticModel = VSCAccessCardGround,
+  Tags = base:carkey;base:morewhennozombies;base:fitswallet,
+  MetalValue = 1.0,
+ }
+ model VSCAccessCardGround {
+  mesh = VSC_AccessCard, texture = VSC_AccessCard, scale = 1.0,
+ }
+}

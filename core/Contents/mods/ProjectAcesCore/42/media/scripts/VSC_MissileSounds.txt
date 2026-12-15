@@ -1,0 +1,6 @@
+module Base {
+sound VSCIRSearch { category = Vehicle, clip { file = media/sound/VSCIRSearch.wav, volume = 0.35, distanceMin = 2, distanceMax = 10, } }
+sound VSCIRLock { category = Vehicle, clip { file = media/sound/VSCIRLock.wav, volume = 0.35, distanceMin = 2, distanceMax = 10, } }
+sound VSCMissileLaunch { category = Vehicle, clip { file = media/sound/VSCMissileLaunch.wav, volume = 0.35, distanceMin = 2, distanceMax = 100, } }
+sound VSCMissileImpact { category = Vehicle, clip { file = media/sound/VSCMissileImpact.wav, volume = 0.35, distanceMin = 2, distanceMax = 100, } }
+}

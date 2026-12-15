@@ -1,0 +1,30 @@
+module Base {
+ item VSCIRFlareCassette {
+  ItemType = base:drainable, DisplayCategory = VehicleMaintenance, Weight = 2.4, WeightEmpty = 0.6,
+  Icon = VSCIRFlareCassette, UseDelta = 0.033333333, UseWhileEquipped = false, DisappearOnUse = false,
+  ConditionMax = 100, MechanicsItem = true, VehicleType = 3, WorldStaticModel = VSC_FlareCassette,
+ }
+ model VSC_FlareCassette { mesh = VSC_FlareCassette, texture = Vehicles/VSC_FlareCassette, shader = vsc_detached, static = true, scale = 1.0, }
+ model VSC_IRFlare0 { mesh = VSC_IRFlare, texture = Vehicles/VSC_IRFlare0, shader = vsc_exhaust, static = true, scale = 1.0, }
+ model VSC_IRFlare1 { mesh = VSC_IRFlare, texture = Vehicles/VSC_IRFlare1, shader = vsc_exhaust, static = true, scale = 1.0, }
+ model VSC_IRFlare2 { mesh = VSC_IRFlare, texture = Vehicles/VSC_IRFlare2, shader = vsc_exhaust, static = true, scale = 1.0, }
+ model VSC_IRFlare3 { mesh = VSC_IRFlare, texture = Vehicles/VSC_IRFlare3, shader = vsc_exhaust, static = true, scale = 1.0, }
+ vehicle VSCIRDecoy {
+  mechanicType = 3, mass = 1, engineForce = 0, engineQuality = 0, engineLoudness = 0, maxSpeed = 0, seats = 0,
+  model { file = VSC_DetachedRoot, scale = 1, }
+  skin { texture = Vehicles/VSC_DetachedInvisible, textureShadow = Vehicles/VSC_DetachedInvisible, }
+  textureMask = Vehicles/VSC_DetachedInvisible, textureRust = Vehicles/VSC_DetachedInvisible,
+  textureLights = Vehicles/VSC_DetachedInvisible, textureDamage1Overlay = Vehicles/VSC_DetachedInvisible,
+  textureDamage1Shell = Vehicles/VSC_DetachedInvisible, textureDamage2Overlay = Vehicles/VSC_DetachedInvisible, textureDamage2Shell = Vehicles/VSC_DetachedInvisible,
+  extents = 0.3 0.3 0.3, shadowExtents = 0 0, physicsChassisShape = 0.01 0.01 0.01, useChassisPhysicsCollision = false,
+  physics box { offset = 0 0 0, extents = 0.01 0.01 0.01, rotate = 0 0 0, }
+  part Engine { category = nodisplay, lua { checkEngine = VSC.DetachedAdapter.noEngine, } }
+  part VSCFlare { category = nodisplay, lua { create = VSC.CountermeasureBodies.init, init = VSC.CountermeasureBodies.init, }
+   model burn0 { file = VSC_IRFlare0, }
+   model burn1 { file = VSC_IRFlare1, }
+   model burn2 { file = VSC_IRFlare2, }
+   model burn3 { file = VSC_IRFlare3, }
+  }
+ }
+ sound VSCFlareRelease { category = Vehicle, master = Primary, is3D = true, loop = false, maxInstancesPerEmitter = 4, clip { file = media/sound/VSC_FlareRelease.wav, volume = 0.7, distanceMax = 45, } }
+}

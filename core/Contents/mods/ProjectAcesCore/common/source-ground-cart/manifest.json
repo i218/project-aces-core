@@ -1,0 +1,95 @@
+{
+  "author": "Tiltow",
+  "license": "CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/agm-88-harm-transport-cart-2c60dcae416e4af1a3d69914ff72a198",
+  "origin": [
+    0.10107851028442383,
+    0.3286319971084595
+  ],
+  "textures": {
+    "Material_#42": "wheel_CH_AO.png",
+    "P1": "Tel_P1_Diffuse_AO.png",
+    "P2": "Tel_P2_Diffuse_AO.png",
+    "P3": "Tel_P3_Diffuse_AO.png"
+  },
+  "tiles": {
+    "P1": [
+      0,
+      0
+    ],
+    "P2": [
+      1,
+      0
+    ],
+    "P3": [
+      0,
+      1
+    ],
+    "Material_#42": [
+      1,
+      1
+    ]
+  },
+  "wheels": [
+    {
+      "name": "FrontLeft",
+      "centre": [
+        -0.848889946937561,
+        5.960464477539063e-08,
+        1.0604724884033203
+      ],
+      "radius": 0.31866198778152466,
+      "width": 0.2122001051902771,
+      "triangles": 3036
+    },
+    {
+      "name": "FrontRight",
+      "centre": [
+        0.8554620146751404,
+        -5.960464477539063e-08,
+        1.0604724884033203
+      ],
+      "radius": 0.31866198778152466,
+      "width": 0.21220004558563232,
+      "triangles": 3036
+    },
+    {
+      "name": "RearRight",
+      "centre": [
+        0.8554620146751404,
+        -5.960464477539063e-08,
+        -1.0604724884033203
+      ],
+      "radius": 0.31866198778152466,
+      "width": 0.21220004558563232,
+      "triangles": 3036
+    },
+    {
+      "name": "RearLeft",
+      "centre": [
+        -0.848889946937561,
+        5.960464477539063e-08,
+        -1.0604724884033203
+      ],
+      "radius": 0.31866198778152466,
+      "width": 0.2122001051902771,
+      "triangles": 3036
+    }
+  ],
+  "body_triangles": 11837,
+  "body_bounds": [
+    [
+      -0.9973387122154236,
+      1.006276249885559
+    ],
+    [
+      -0.3297414779663086,
+      0.7873270511627197
+    ],
+    [
+      -1.6506177186965942,
+      3.130500555038452
+    ]
+  ],
+  "changes": "User removed ordnance, split and named objects, adjusted sharp edges. Mesh simplification and diffuse AO by project contributors. Modifiers applied before export."
+}

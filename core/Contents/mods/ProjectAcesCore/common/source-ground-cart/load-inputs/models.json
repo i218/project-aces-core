@@ -1,0 +1,132 @@
+{
+  "VSC_F16ItemStoreAGM119": {
+    "mesh": "VSC_F16ItemStoreAGM119",
+    "texture": "VSC_AmmoCartStoreAGM119",
+    "sha256": "818c47f818c0114fdce8cda8cbaf427f3b3c30648610782eafed82a2a205d869"
+  },
+  "VSC_F16ItemStoreAGM154A": {
+    "mesh": "VSC_F16ItemStoreAGM154A",
+    "texture": "VSC_AmmoCartStoreAGM154A",
+    "sha256": "e5b094bf1efad621cff640f9bc62ed3862458c900d38896f79d4e45b3048b46e"
+  },
+  "VSC_F16ItemStoreAGM158": {
+    "mesh": "VSC_F16ItemStoreAGM158",
+    "texture": "VSC_AmmoCartStoreAGM158",
+    "sha256": "e108c396cf7c985bbbef46b4913769d06782e0008b9f2c3f83ba48187b4ff8f7"
+  },
+  "VSC_F16ItemStoreAGM65B": {
+    "mesh": "VSC_F16ItemStoreAGM65B",
+    "texture": "VSC_AmmoCartStoreAGM65B",
+    "sha256": "79916df82fa8e3e68d7a67502a8be04276b313ea724e7654b4b126a5403f9730"
+  },
+  "VSC_F16ItemStoreAGM65D": {
+    "mesh": "VSC_F16ItemStoreAGM65D",
+    "texture": "VSC_AmmoCartStoreAGM65D",
+    "sha256": "e7225e9ac18fd362157225b507ac9dff586fbf611735e9204adc386435ed968d"
+  },
+  "VSC_F16ItemStoreAGM84": {
+    "mesh": "VSC_F16ItemStoreAGM84",
+    "texture": "VSC_AmmoCartStoreAGM84",
+    "sha256": "d1a653308888864a1ee04ccc6b768f7bfaea12bcb1aaa77cf81e6dab27a935a4"
+  },
+  "VSC_F16ItemStoreAGM88": {
+    "mesh": "VSC_F16ItemStoreAGM88",
+    "texture": "VSC_AmmoCartStoreAGM88",
+    "sha256": "ea85cdb6511d0c7c8cf0079d5d86c9c8dd7fc68acf32a62e74f8341480746fff"
+  },
+  "VSC_F16ItemStoreAIM120B": {
+    "mesh": "VSC_F16ItemStoreAIM120B",
+    "texture": "VSC_AmmoCartStoreAIM120B",
+    "sha256": "b9a548891d889e1f8dfe8b8fe493d0408ad3d452aa4cd94d7584dd8a77de2f33"
+  },
+  "VSC_F16ItemStoreAIM7F": {
+    "mesh": "VSC_F16ItemStoreAIM7F",
+    "texture": "VSC_AmmoCartStoreAIM7F",
+    "sha256": "2e39523367a1d8e74e17ce09480269b1a20e747fa6003e57b6aab8429813c493"
+  },
+  "VSC_F16ItemStoreAIM9L": {
+    "mesh": "VSC_F16ItemStoreAIM9L",
+    "texture": "VSC_AmmoCartStoreAIM9L",
+    "sha256": "c483351b2320f8163e227beea5d3c639323c3227b24f6a48cda776d714fd801c"
+  },
+  "VSC_F16ItemStoreAIM9M": {
+    "mesh": "VSC_F16ItemStoreAIM9M",
+    "texture": "VSC_AmmoCartStoreAIM9M",
+    "sha256": "93ffcb70129c3b99eaec67b68df2f46c1fa1081ea893a1e24db8b7695f84e150"
+  },
+  "VSC_F16ItemStoreAIM9X": {
+    "mesh": "VSC_F16ItemStoreAIM9X",
+    "texture": "VSC_AmmoCartStoreAIM9X",
+    "sha256": "8170d5145f23a687fbd35e18059bfbc0b9546dd18269c744f7e8efaa333688be"
+  },
+  "VSC_F16ItemStoreB6112": {
+    "mesh": "VSC_F16ItemStoreB6112",
+    "texture": "VSC_AmmoCartStoreB6112",
+    "sha256": "eedddcd34793985b6e8fb357f352f34f774436438f12da2ce518cd37e00d87f4"
+  },
+  "VSC_F16ItemStoreB617": {
+    "mesh": "VSC_F16ItemStoreB617",
+    "texture": "VSC_AmmoCartStoreB617",
+    "sha256": "6fe51f3e613bea23d3d46691666ebe980d0aa2157924066ea3028026fe7b445b"
+  },
+  "VSC_F16ItemStoreCATM9L": {
+    "mesh": "VSC_F16ItemStoreCATM9L",
+    "texture": "VSC_AmmoCartStoreCATM9L",
+    "sha256": "577a301f2f1086a5644c1d7a5025ebc3e52dacc3bf5e401485d77cddfccef34b"
+  },
+  "VSC_F16ItemStoreCBU105": {
+    "mesh": "VSC_F16ItemStoreCBU105",
+    "texture": "VSC_AmmoCartStoreCBU105",
+    "sha256": "9ddebc33600ff1d6c862a02eca74d87b4c1b31f3fff70eed6a169d71be762e98"
+  },
+  "VSC_F16ItemStoreCBU87": {
+    "mesh": "VSC_F16ItemStoreCBU87",
+    "texture": "VSC_AmmoCartStoreCBU87",
+    "sha256": "83530f4000dc8903efb8179b6b378cfa492121e02770a27b3578fb16c90a7ee7"
+  },
+  "VSC_F16ItemStoreGBU12": {
+    "mesh": "VSC_F16ItemStoreGBU12",
+    "texture": "VSC_AmmoCartStoreGBU12",
+    "sha256": "bd82dce5bd4f233c810246a4d9a4ec14673e2a4dff9246dac17078f0434f1fea"
+  },
+  "VSC_F16ItemStoreGBU24": {
+    "mesh": "VSC_F16ItemStoreGBU24",
+    "texture": "VSC_AmmoCartStoreGBU24",
+    "sha256": "c1a06c71fe33385f496e047eb9089602329c5b9815635a2c9f259da6f7a0ef34"
+  },
+  "VSC_F16ItemStoreGBU31": {
+    "mesh": "VSC_F16ItemStoreGBU31",
+    "texture": "VSC_AmmoCartStoreGBU31",
+    "sha256": "035b92285e42e8e0b48a9c8af681be56d52a037a9f9192ece7c807ea95fd6b09"
+  },
+  "VSC_F16ItemStoreGBU54": {
+    "mesh": "VSC_F16ItemStoreGBU54",
+    "texture": "VSC_AmmoCartStoreGBU54",
+    "sha256": "9461e7d8d3354fa725f37e233f363e943211bdeda3df5fe2440660b6fabcd443"
+  },
+  "VSC_F16ItemStoreLAU68": {
+    "mesh": "VSC_F16ItemStoreLAU68",
+    "texture": "VSC_AmmoCartStoreLAU68",
+    "sha256": "852312a7da8605b07a7ea0f5ab2e5467c501a07ccbef58c2bf2e8193268dbb35"
+  },
+  "VSC_F16ItemStoreMK82": {
+    "mesh": "VSC_F16ItemStoreMK82",
+    "texture": "VSC_AmmoCartStoreMK82",
+    "sha256": "3e57834360664b30b017795c01ec5d7b96956afe0697c599d8058c5cbe74f94a"
+  },
+  "VSC_F16ItemStoreMK82AIR": {
+    "mesh": "VSC_F16ItemStoreMK82AIR",
+    "texture": "VSC_AmmoCartStoreMK82AIR",
+    "sha256": "3d5d5910a75f9bfc589386737822409b56a30a4652a21cc94de80ee03df58b16"
+  },
+  "VSC_F16ItemStoreMK83": {
+    "mesh": "VSC_F16ItemStoreMK83",
+    "texture": "VSC_AmmoCartStoreMK83",
+    "sha256": "be362b5f27321c8a09e45381531428d91ab980905ceaf522b5ae5954665b992a"
+  },
+  "VSC_F16ItemStoreMK84": {
+    "mesh": "VSC_F16ItemStoreMK84",
+    "texture": "VSC_AmmoCartStoreMK84",
+    "sha256": "6f8ddd2c18a757675938512a1e562540c6c5a0241dd8ae8b2b2d0a4eed9586c0"
+  }
+}

@@ -1,0 +1,16 @@
+module Base {
+ item VSCDetachedSeatProxy { ItemType = base:normal, DisplayCategory = VehicleMaintenance, Weight = 0, Icon = Seat, MechanicsItem = true, ConditionMax = 100, }
+
+ item VSCPersonalParachute {
+  DisplayCategory = Clothing, ItemType = base:container, Weight = 8, Capacity = 0, WeightReduction = 0,
+  CanBeEquipped = base:back, CanHaveHoles = false, ClothingItem = Bag_HikingBag,
+  IconsForTexture = Hiking_Green, AttachmentReplacement = Bag, BloodLocation = Bag,
+  EquipSound = EquipBackpackLarge, WorldStaticModel = HikingBag_Ground,
+ }
+ craftRecipe VSCMakePersonalParachute {
+  time = 1200, SkillRequired = Tailoring:5, Tags = InHandCraft, category = Tailoring,
+  xpAward = Tailoring:40,
+  inputs { item 4 [Base.Sheet], item 6 [Base.Rope], item 8 [Base.Thread], item 8 [Base.LeatherStrips], item 1 tags[base:sewingneedle] mode:keep, }
+  outputs { item 1 Base.VSCPersonalParachute, }
+ }
+}

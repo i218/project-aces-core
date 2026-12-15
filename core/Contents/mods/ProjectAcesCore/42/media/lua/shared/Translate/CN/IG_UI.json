@@ -1,0 +1,11 @@
+{
+  "IGUI_VehicleNameVSCPersonalChute": "个人降落伞",
+  "IGUI_VehiclePartCargo": "货物",
+  "IGUI_VehiclePartVSCBody": "分离载体",
+  "IGUI_VehiclePartVSCFlare": "红外干扰弹",
+  "IGUI_VehiclePartVSCParachute": "降落伞",
+  "IGUI_VehicleNameVSCIRDecoy": "红外干扰弹",
+  "IGUI_VehicleNameTrailerVSCAmmo": "航空弹药运输拖车",
+  "IGUI_VehiclePartAmmoCartA": "左侧弹药托架",
+  "IGUI_VehiclePartAmmoCartB": "右侧弹药托架"
+}

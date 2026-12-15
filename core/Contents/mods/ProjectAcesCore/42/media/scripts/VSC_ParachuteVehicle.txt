@@ -1,0 +1,25 @@
+module Base {
+ vehicle VSCPersonalChute {
+    mechanicType = 3, mass = 90, engineForce = 0, engineQuality = 0, maxSpeed = 0, engineLoudness = 0, seats = 1,
+    sound { engine = VSCDetachedSilent, engineStart = VSCDetachedSilent, engineTurnOff = VSCDetachedSilent, }
+    model { file = VSC_DetachedRoot, scale = 1.0, }
+    skin { texture = Vehicles/VSC_DetachedInvisible, textureShadow = Vehicles/VSC_DetachedShadow, }
+    textureMask = Vehicles/VSC_DetachedInvisible, textureRust = Vehicles/VSC_DetachedInvisible,
+    textureLights = Vehicles/VSC_DetachedInvisible, textureDamage1Overlay = Vehicles/VSC_DetachedInvisible, textureDamage1Shell = Vehicles/VSC_DetachedInvisible,
+    textureDamage2Overlay = Vehicles/VSC_DetachedInvisible, textureDamage2Shell = Vehicles/VSC_DetachedInvisible,
+    extents = 0.6 1.0 3.0, shadowExtents = 0.8 3.0, centerOfMassOffset = 0 0 0,
+    physicsChassisShape = 0.01 0.01 0.01, useChassisPhysicsCollision = false,
+    physics box { offset = 0 0 0, extents = 0.01 0.01 0.01, rotate = 0 0 0, }
+    part Engine { category = nodisplay, lua { checkEngine = VSC.DetachedAdapter.noEngine, } }
+    part VSCBody { category = nodisplay, lua { create = VSC.DetachedAdapter.init, init = VSC.DetachedAdapter.init, } }
+    part Cargo { category = other, area = Cargo, specificItem = false, itemType = Base.VSCPersonalParachute,
+
+      table uninstall { items { 1 { tags = base:wrench, count = 1, keep = true, } } time = 300, skills = Mechanics:4, test = VSC.DetachedAdapter.uninstallTest, requireEmpty = true, }
+    }
+    area Cargo { xywh = 0 0 1 3, }
+    part SeatFrontLeft { category = nodisplay, itemType = Base.VSCDetachedSeatProxy, area = Cargo, container { seat = FrontLeft, capacity = 0, test = Vehicles.ContainerAccess.Seat, } }
+    passenger FrontLeft { showPassenger = true, hasRoof = false, area = Cargo, position inside { offset = 0 0 0, rotate = 0 0 0, } position outside { offset = 1 0 0, rotate = 0 0 0, } }
+    template! = PassengerCommon,
+    part VSCParachute { category = nodisplay, model cloth { file = VSC_Parachute, scale = 1.0, } }
+ }
+}

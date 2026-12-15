@@ -1,0 +1,23 @@
+{
+  "Sandbox_ProjectAces": "Project Aces",
+  "Sandbox_ProjectAces_TakeoffSpeedKmh": "起飞速度（千米／时）",
+  "Sandbox_ProjectAces_TakeoffSpeedKmh_tooltip": "40–600 千米／时：内油满、无外挂时的名义抬轮速度校准。0：关闭校准，使用飞机包原始气动参数。无 Zombie Buddy 飞机支持时，生效校准上限为 99 千米／时。额外重量会增加抬轮速度。本项不设置限速。重新加载世界后生效。",
+  "Sandbox_ProjectAces_MaxSpeedKmh": "最大速度（千米／时）",
+  "Sandbox_ProjectAces_MaxSpeedKmh_tooltip": "1–3000 千米／时：包括俯冲在内的三维总速度限制。0：关闭本模组限速。通过物理力实现，可能短暂超速。无 Zombie Buddy 飞机支持时仍受原版约 122 千米／时的上限约束。实际限速不低于考虑载荷后的抬轮速度加 10 千米／时。重新加载世界后生效。",
+  "Sandbox_ProjectAces_WaterMode": "水面交互",
+  "Sandbox_ProjectAces_WaterMode_tooltip": "1：漂浮／浮出水面（默认）。2：简化水面，碰撞伤害并弹起。0：关闭。",
+  "Sandbox_ProjectAces_FlareFires": "红外干扰弹引发火灾",
+  "Sandbox_ProjectAces_FlareFires_tooltip": "燃烧中的干扰弹首次接触已加载地面或屋顶时可能引火，水面不会起火。遵守原版火灾和安全屋限制。飞机菜单中的安全指示按当前轨迹预测干扰弹能否在触地前烧完；未知表示地图数据缺失。估计随飞行状态变化。",
+  "Sandbox_ProjectAces_FlareFireChance": "干扰弹引火概率（%%）",
+  "Sandbox_ProjectAces_FlareFireChance_tooltip": "每枚燃烧中的干扰弹首次触地时判定一次。默认 20%%。0 会关闭干扰弹火灾和安全指示。",
+  "Sandbox_ProjectAces_FullEngineShield": "发动机护罩完全保护",
+  "Sandbox_ProjectAces_FullEngineShield_tooltip": "若碰撞开始时护罩仍有耐久，则吸收此次全部冲击。护罩损毁后的后续冲击可损伤发动机。默认关闭。重新加载世界后生效。",
+  "Sandbox_ProjectAces_RayLoading": "使用射线预加载［实验性］",
+  "Sandbox_ProjectAces_RayLoading_tooltip": "单人和多人模式的实验性前方区块预加载。速度增加时锥形区域变长变窄，并在有界缓存中保留近期机动区域。需要 Zombie Buddy 飞机支持；无支持时维持普通加载。游戏中修改即可生效。",
+  "Sandbox_ProjectAces_AirframeEfficiency": "机体气动效率",
+  "Sandbox_ProjectAces_AirframeEfficiency_tooltip": "升力倍率。1.0 保持原有表现。提高此值可以降低重载飞行所需速度。",
+  "Sandbox_ProjectAces_AllowAircraftSmoking": "允许在飞机内吸烟",
+  "Sandbox_ProjectAces_AllowAircraftSmoking_tooltip": "允许在飞机内吸烟。默认关闭。",
+  "Sandbox_ProjectAces_AircraftCigaretteLighter": "启用飞机点烟器",
+  "Sandbox_ProjectAces_AircraftCigaretteLighter_tooltip": "允许吸烟时，可通过 I Don’t Need A Lighter 使用飞机点烟器。默认关闭。"
+}

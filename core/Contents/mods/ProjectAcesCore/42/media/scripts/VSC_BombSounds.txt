@@ -1,0 +1,3 @@
+module Base {
+sound VSCBombRelease { category = Vehicle, clip { file = media/sound/VSCMissileLaunch.wav, volume = 0.10, distanceMin = 2, distanceMax = 20, } }
+}

@@ -1,0 +1,1 @@
+module Base { sound VSCDetachedSilent { category = Vehicle, master = VehicleEngine, is3D = true, maxInstancesPerEmitter = 1, clip { file = media/sound/VSC_Silence.wav, volume = 0, } } }

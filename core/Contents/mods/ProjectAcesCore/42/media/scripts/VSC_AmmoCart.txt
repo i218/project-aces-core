@@ -1,0 +1,112 @@
+module Base {
+ vehicle TrailerVSCAmmo {
+  neverSpawnKey = true, mechanicType = 1, offRoadEfficiency = 0.8, seats = 0,
+  model { file = VSC_AmmoCart, scale = 1.0, offset = 0 0 0, }
+  skin { texture = Vehicles/VSC_AmmoCart, }
+  textureMask = Vehicles/VSC_AmmoCart_mask,
+  textureRust = Vehicles/VSC_AmmoCart_neutral,
+  textureLights = Vehicles/VSC_AmmoCart_neutral,
+  textureDamage1Overlay = Vehicles/VSC_AmmoCart_neutral,
+  textureDamage1Shell = Vehicles/VSC_AmmoCart_neutral,
+  textureDamage2Overlay = Vehicles/VSC_AmmoCart_neutral,
+  textureDamage2Shell = Vehicles/VSC_AmmoCart_neutral,
+  mass = 280, engineForce = 0, engineQuality = 0, engineLoudness = 0, maxSpeed = 70,
+  extents = 2.01 0.65 3.4, physicsChassisShape = 2.01 0.65 3.4,
+  centerOfMassOffset = 0 0 0, shadowExtents = 2.01 4.8, shadowOffset = 0 0.74,
+  useChassisPhysicsCollision = false,
+  physics box { offset = 0 0.3 0, extents = 1.95 0.6 3.3, rotate = 0 0 0, }
+  physics box { offset = 0 -0.16 2.1, extents = 0.15 0.18 1.8, rotate = 0 0 0, }
+  brakingForce = 1, stoppingMovementForce = 2, rollInfluence = 0.1,
+  steeringIncrement = 0.02, steeringClamp = 0.3,
+  suspensionStiffness = 45, suspensionCompression = 3.5, suspensionDamping = 4,
+  suspensionRestLength = 0.05, maxSuspensionTravelCm = 5, wheelFriction = 2,
+  frontEndHealth = 200, rearEndHealth = 200,
+  wheel FrontLeft { front = false, offset = 0.8488899 0 1.0604725, radius = 0.3186620, width = 0.2122001, }
+  area TireFrontLeft { xywh = 1.14600 1.06047 0.65 0.75, }
+  template = Tire/part/TireFrontLeft,
+  template = Suspension/part/SuspensionFrontLeft,
+  template = Brake/part/BrakeFrontLeft,
+  part TireFrontLeft { model InflatedTirePlusWheel { file = VSC_AmmoCartWheelFrontLeft, scale = 1.0, } }
+  wheel FrontRight { front = false, offset = -0.8554620 0 1.0604725, radius = 0.3186620, width = 0.2122000, }
+  area TireFrontRight { xywh = -1.15487 1.06047 0.65 0.75, }
+  template = Tire/part/TireFrontRight,
+  template = Suspension/part/SuspensionFrontRight,
+  template = Brake/part/BrakeFrontRight,
+  part TireFrontRight { model InflatedTirePlusWheel { file = VSC_AmmoCartWheelFrontRight, scale = 1.0, } }
+  wheel RearRight { front = false, offset = -0.8554620 0 -1.0604725, radius = 0.3186620, width = 0.2122000, }
+  area TireRearRight { xywh = -1.15487 -1.06047 0.65 0.75, }
+  template = Tire/part/TireRearRight,
+  template = Suspension/part/SuspensionRearRight,
+  template = Brake/part/BrakeRearRight,
+  part TireRearRight { model InflatedTirePlusWheel { file = VSC_AmmoCartWheelRearRight, scale = 1.0, } }
+  wheel RearLeft { front = false, offset = 0.8488899 0 -1.0604725, radius = 0.3186620, width = 0.2122001, }
+  area TireRearLeft { xywh = 1.14600 -1.06047 0.65 0.75, }
+  template = Tire/part/TireRearLeft,
+  template = Suspension/part/SuspensionRearLeft,
+  template = Brake/part/BrakeRearLeft,
+  part TireRearLeft { model InflatedTirePlusWheel { file = VSC_AmmoCartWheelRearLeft, scale = 1.0, } }
+  area AmmoCartA { xywh = -1.2 0 1.1 3.7, }
+  part AmmoCartA { category = other, area = AmmoCartA, mechanicRequireKey = false,
+   container { capacity = 1000, conditionAffectsCapacity = false, test = VSC.GroundCart.access, }
+   lua { create = VSC.GroundCart.init, init = VSC.GroundCart.init, update = VSC.GroundCart.init, }
+   model AIM9L { file = VSC_AmmoCartLoadAIM9L, offset = -0.49 0.808245 0, scale = 1.0, }
+   model AIM9M { file = VSC_AmmoCartLoadAIM9M, offset = -0.49 0.808245 0, scale = 1.0, }
+   model AIM9X { file = VSC_AmmoCartLoadAIM9X, offset = -0.49 0.762683 0, scale = 1.0, }
+   model CATM9L { file = VSC_AmmoCartLoadCATM9L, offset = -0.49 0.808245 0, scale = 1.0, }
+   model AIM7F { file = VSC_AmmoCartLoadAIM7F, offset = -0.49 0.898573 0, scale = 1.0, }
+   model AIM120B { file = VSC_AmmoCartLoadAIM120B, offset = -0.49 0.760742 0, scale = 1.0, }
+   model AGM65B { file = VSC_AmmoCartLoadAGM65B, offset = -0.49 0.81084 0, scale = 1.0, }
+   model AGM65D { file = VSC_AmmoCartLoadAGM65D, offset = -0.49 0.81084 0, scale = 1.0, }
+   model AGM84 { file = VSC_AmmoCartLoadAGM84, offset = -0.49 0.863926 0, scale = 1.0, }
+   model AGM88 { file = VSC_AmmoCartLoadAGM88, offset = -0.49 0.911216 0, scale = 1.0, }
+   model AGM119 { file = VSC_AmmoCartLoadAGM119, offset = -0.49 0.895681 0, scale = 1.0, }
+   model AGM154A { file = VSC_AmmoCartLoadAGM154A, offset = -0.49 0.904933 0, scale = 1.0, }
+   model AGM158 { file = VSC_AmmoCartLoadAGM158, offset = -0.49 0.86934 0, scale = 1.0, }
+   model MK82 { file = VSC_AmmoCartLoadMK82, offset = -0.49 0.738392 0, scale = 1.0, }
+   model MK82AIR { file = VSC_AmmoCartLoadMK82AIR, offset = -0.49 0.735185 0, scale = 1.0, }
+   model MK83 { file = VSC_AmmoCartLoadMK83, offset = -0.49 0.822939 0, scale = 1.0, }
+   model MK84 { file = VSC_AmmoCartLoadMK84, offset = -0.49 0.846611 0, scale = 1.0, }
+   model GBU12 { file = VSC_AmmoCartLoadGBU12, offset = -0.49 0.867744 0, scale = 1.0, }
+   model GBU24 { file = VSC_AmmoCartLoadGBU24, offset = -0.49 0.950907 0, scale = 1.0, }
+   model GBU31 { file = VSC_AmmoCartLoadGBU31, offset = -0.49 0.852846 0, scale = 1.0, }
+   model GBU54 { file = VSC_AmmoCartLoadGBU54, offset = -0.49 0.675531 0, scale = 1.0, }
+   model CBU87 { file = VSC_AmmoCartLoadCBU87, offset = -0.49 0.814253 0, scale = 1.0, }
+   model CBU105 { file = VSC_AmmoCartLoadCBU105, offset = -0.49 0.784434 0, scale = 1.0, }
+   model B617 { file = VSC_AmmoCartLoadB617, offset = -0.49 0.711582 0, scale = 1.0, }
+   model B6112 { file = VSC_AmmoCartLoadB6112, offset = -0.49 0.711631 0, scale = 1.0, }
+   model LAU68 { file = VSC_AmmoCartLoadLAU68, offset = -0.49 0.736174 0, scale = 1.0, }
+  }
+  area AmmoCartB { xywh = 1.2 0 1.1 3.7, }
+  part AmmoCartB { category = other, area = AmmoCartB, mechanicRequireKey = false,
+   container { capacity = 1000, conditionAffectsCapacity = false, test = VSC.GroundCart.access, }
+   lua { create = VSC.GroundCart.init, init = VSC.GroundCart.init, update = VSC.GroundCart.init, }
+   model AIM9L { file = VSC_AmmoCartLoadAIM9L, offset = 0.49 0.808245 0, scale = 1.0, }
+   model AIM9M { file = VSC_AmmoCartLoadAIM9M, offset = 0.49 0.808245 0, scale = 1.0, }
+   model AIM9X { file = VSC_AmmoCartLoadAIM9X, offset = 0.49 0.762683 0, scale = 1.0, }
+   model CATM9L { file = VSC_AmmoCartLoadCATM9L, offset = 0.49 0.808245 0, scale = 1.0, }
+   model AIM7F { file = VSC_AmmoCartLoadAIM7F, offset = 0.49 0.898573 0, scale = 1.0, }
+   model AIM120B { file = VSC_AmmoCartLoadAIM120B, offset = 0.49 0.760742 0, scale = 1.0, }
+   model AGM65B { file = VSC_AmmoCartLoadAGM65B, offset = 0.49 0.81084 0, scale = 1.0, }
+   model AGM65D { file = VSC_AmmoCartLoadAGM65D, offset = 0.49 0.81084 0, scale = 1.0, }
+   model AGM84 { file = VSC_AmmoCartLoadAGM84, offset = 0.49 0.863926 0, scale = 1.0, }
+   model AGM88 { file = VSC_AmmoCartLoadAGM88, offset = 0.49 0.911216 0, scale = 1.0, }
+   model AGM119 { file = VSC_AmmoCartLoadAGM119, offset = 0.49 0.895681 0, scale = 1.0, }
+   model AGM154A { file = VSC_AmmoCartLoadAGM154A, offset = 0.49 0.904933 0, scale = 1.0, }
+   model AGM158 { file = VSC_AmmoCartLoadAGM158, offset = 0.49 0.86934 0, scale = 1.0, }
+   model MK82 { file = VSC_AmmoCartLoadMK82, offset = 0.49 0.738392 0, scale = 1.0, }
+   model MK82AIR { file = VSC_AmmoCartLoadMK82AIR, offset = 0.49 0.735185 0, scale = 1.0, }
+   model MK83 { file = VSC_AmmoCartLoadMK83, offset = 0.49 0.822939 0, scale = 1.0, }
+   model MK84 { file = VSC_AmmoCartLoadMK84, offset = 0.49 0.846611 0, scale = 1.0, }
+   model GBU12 { file = VSC_AmmoCartLoadGBU12, offset = 0.49 0.867744 0, scale = 1.0, }
+   model GBU24 { file = VSC_AmmoCartLoadGBU24, offset = 0.49 0.950907 0, scale = 1.0, }
+   model GBU31 { file = VSC_AmmoCartLoadGBU31, offset = 0.49 0.852846 0, scale = 1.0, }
+   model GBU54 { file = VSC_AmmoCartLoadGBU54, offset = 0.49 0.675531 0, scale = 1.0, }
+   model CBU87 { file = VSC_AmmoCartLoadCBU87, offset = 0.49 0.814253 0, scale = 1.0, }
+   model CBU105 { file = VSC_AmmoCartLoadCBU105, offset = 0.49 0.784434 0, scale = 1.0, }
+   model B617 { file = VSC_AmmoCartLoadB617, offset = 0.49 0.711582 0, scale = 1.0, }
+   model B6112 { file = VSC_AmmoCartLoadB6112, offset = 0.49 0.711631 0, scale = 1.0, }
+   model LAU68 { file = VSC_AmmoCartLoadLAU68, offset = 0.49 0.736174 0, scale = 1.0, }
+  }
+  attachment trailer { offset = 0 -0.299 3.035, rotate = 0 0 0, canAttach = trailer, updateconstraint = false, }
+ }
+}
