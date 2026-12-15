@@ -1,9 +1,9 @@
 name=Aces Core - Java
 id=AcesJavaBridge
 description=Optional aircraft speed unlock on client/server, isometric fallback and Viewpoint camera support. Enable separately from Project Aces Core.
-modversion=0.0.251
+modversion=0.0.252
 versionMin=42.21
-versionMax=42.22
+versionMax=42.23
 require=\ProjectAcesCore,\ZombieBuddy
 javaJarFile=media/java/ProjectAcesRender.jar
 javaPkgName=vsc.render

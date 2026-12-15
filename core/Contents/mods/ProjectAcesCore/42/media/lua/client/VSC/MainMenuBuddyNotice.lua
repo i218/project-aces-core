@@ -39,9 +39,12 @@ function Panel:prerender()
     local show=self.owner:getIsVisible() and self.owner.bottomPanel and self.owner.bottomPanel:getIsVisible()
     self.checkbox:setVisible(show==true)
     if not show then return end
-    local width=math.min(410,getCore():getScreenWidth()-32)
-    self:setX(getCore():getScreenWidth()-width-16)
+    -- Leave room for other mods' top-right buttons, even after a resize.
+    local screenWidth=getCore():getScreenWidth()
+    local width=math.min(410,screenWidth-32)
+    self:setX(math.max(16,screenWidth-width-16-280))
     self:setWidth(width)
+    self.checkbox:setWidth(width-24)
     local text=getText('UI_VSC_BuddyNotice');local tm=getTextManager()
     local lines,line={},''
     for word in text:gmatch('%S+') do
